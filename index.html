@@ -751,7 +751,7 @@ function songTo(v,ms,done){clearInterval(songFade);const from=song.volume,t0=per
 function songSet(on){songOn=on;songPaint();if(on){if(song.paused)song.volume=0;song.play().then(()=>{if(songOn)songTo(.35,1500)}).catch(()=>{songOn=false;songPaint()})}else songTo(0,600,()=>song.pause())}
 document.addEventListener('visibilitychange',()=>{if(!songOn)return;if(document.hidden){clearInterval(songFade);song.pause()}else songSet(true)});
 song.addEventListener('loadedmetadata',()=>{songPaint();songBtns.forEach(b=>b.hidden=false);hostLines.splice(2,0,'想邊聽音樂邊逛嗎？\n點右上角的「♪ 音樂」');
- const draw=renderDrawer;renderDrawer=function(){draw();el('drawerBox').insertAdjacentHTML('beforeend','<p class="micro">背景音樂：<a href="https://youtu.be/CJK-pWsPQQo" target="_blank" rel="noopener noreferrer">FLOW — Freeby Tunes</a></p>')}},{once:true});
+ const draw=renderDrawer;renderDrawer=function(){draw();el('drawerBox').insertAdjacentHTML('beforeend','<p class="micro">背景音樂：<a href="https://youtu.be/CJK-pWsPQQo" target="_blank" rel="noopener noreferrer">FLOW — Freeby Tunes</a>（已轉為 MP3），授權：<a href="https://www.youtube.com/t/creative_commons" target="_blank" rel="noopener noreferrer">Creative Commons 姓名標示（CC BY）</a></p>')}},{once:true});
 song.src='music.mp3';
 }
 </script></body></html>
